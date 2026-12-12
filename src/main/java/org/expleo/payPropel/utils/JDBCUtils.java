@@ -8,14 +8,14 @@ import java.time.LocalDate;
 
 public class JDBCUtils {
 
-	private static String jdbcURL = "jdbc:mysql://localhost:3306/demo?useSSL=false";
+	private static String jdbcURL = "jdbc:mysql://localhost:3306/demo?sslMode=DISABLED&allowLoadLocalInfile=false";
 	private static String jdbcUsername = "root";
 	private static String jdbcPassword = "root";
 
 	public static Connection getConnection() {
 		Connection connection = null;
 		try {
-			Class.forName("com.mysql.jdbc.Driver");
+			Class.forName("com.mysql.cj.jdbc.Driver");
 			connection = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
