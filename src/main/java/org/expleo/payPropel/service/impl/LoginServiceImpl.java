@@ -28,7 +28,7 @@ public class LoginServiceImpl implements LoginService {
 	
 	
 	public UserData authenticateUser(String username, String password, HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-	
+		System.out.println("IM Service IMPL later");
 		
 		
 		LoginDao loginDao =new LoginDaoImpl();
