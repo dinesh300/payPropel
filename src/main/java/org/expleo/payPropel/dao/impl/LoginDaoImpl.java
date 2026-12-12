@@ -25,7 +25,6 @@ public class LoginDaoImpl implements LoginDao  {
 			preparedStatement.setString(1, username);
 			preparedStatement.setString(2, password);
 
-			System.out.println(preparedStatement);
 			ResultSet rs = preparedStatement.executeQuery();
 			
 				while(rs.next()){  

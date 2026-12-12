@@ -8,15 +8,32 @@ import java.time.LocalDate;
 
 public class JDBCUtils {
 
-	private static String jdbcURL = "jdbc:mysql://localhost:3306/demo?useSSL=false";
-	private static String jdbcUsername = "root";
-	private static String jdbcPassword = "root";
+	private static final String URL_KEY = "PAYPROPEL_DB_URL";
+	private static final String USER_KEY = "PAYPROPEL_DB_USER";
+	private static final String PASSWORD_KEY = "PAYPROPEL_DB_PASSWORD";
+
+	/**
+	 * Reads a setting from the JVM system property first, then from the environment
+	 * variable of the same name. Fails if neither is set: there is no default.
+	 */
+	private static String requireSetting(String key) {
+		String value = System.getProperty(key);
+		if (value == null || value.isEmpty()) {
+			value = System.getenv(key);
+		}
+		if (value == null || value.isEmpty()) {
+			throw new IllegalStateException("Missing database setting '" + key
+					+ "'. Set it as an environment variable or as a JVM system property (-D" + key + "=...).");
+		}
+		return value;
+	}
 
 	public static Connection getConnection() {
 		Connection connection = null;
 		try {
 			Class.forName("com.mysql.jdbc.Driver");
-			connection = DriverManager.getConnection(jdbcURL, jdbcUsername, jdbcPassword);
+			connection = DriverManager.getConnection(requireSetting(URL_KEY), requireSetting(USER_KEY),
+					requireSetting(PASSWORD_KEY));
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
